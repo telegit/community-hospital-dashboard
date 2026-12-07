@@ -24,6 +24,9 @@ dist/
 .env.local
 *.env
 
+# Node / frontend
+node_modules/
+
 # Testing
 .coverage
 htmlcov/
