@@ -41,6 +41,7 @@ Stretch work: server-side sorting/filtering and PostgreSQL-backed API integratio
 - `GET /patients?q=rivera&status=active&sort=name&direction=asc&page=1&page_size=10` returns a page and matching total.
 - Create, read, update and delete patients with `POST /patients` and `GET/PUT/DELETE /patients/{id}`.
 - List/add notes at `GET/POST /patients/{id}/notes`, delete a note at `DELETE /patients/{id}/notes/{note_id}`, and read `GET /patients/{id}/summary`.
+- `GET /patients/stats` returns patient counts by status (`total`, `active`, `follow_up`, `inactive`), powering the KPI cards on the overview page.
 
 Frontend: in `web/`, run `npm ci && npm run lint && npm run build`. Use `npm run dev` with the API listening on port 8000 for Vite hot reload; Vite proxies the API for local development and Nginx does the same in Compose.
 

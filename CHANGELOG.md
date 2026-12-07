@@ -16,6 +16,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (`ruff check .`), matching the project's usual Python tooling.
 - README note on running backend tests when `db` isn't published to the
   host (the default in `compose.yaml`).
+- Executive KPI cards (total, active, follow-up, inactive patient counts)
+  on the overview page, backed by a new `GET /patients/stats` endpoint
+  that aggregates counts in Postgres rather than on the client.
 
 ### Changed
 

@@ -161,6 +161,61 @@ h2 {
   letter-spacing: -0.02em;
   margin-bottom: 0;
 }
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+.kpi-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+}
+/* Tones match the .pill.* status colors below, so a card's color reads
+   the same as that status's pill in the patient table. */
+.kpi-card.active {
+  --tone: #075846;
+  background: #d9efe5;
+  border-color: #b9dccd;
+  border-left-color: var(--tone);
+}
+.kpi-card.follow_up {
+  --tone: #6d4707;
+  background: #fff1d5;
+  border-color: #f0ddb0;
+  border-left-color: var(--tone);
+}
+.kpi-card.inactive {
+  --tone: #43565a;
+  background: #e9eeef;
+  border-color: #d3dadc;
+  border-left-color: var(--tone);
+}
+.kpi-value {
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.2rem;
+  color: var(--tone, inherit);
+}
+.kpi-label {
+  margin: 0;
+  color: var(--tone, var(--muted));
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.kpi-percent {
+  margin: 0.3rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--tone, var(--muted));
+  opacity: 0.85;
+}
 .hero,
 .panel {
   background: #fff;

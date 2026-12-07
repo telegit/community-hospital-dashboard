@@ -87,6 +87,13 @@ class PatientPage(BaseModel):
     page_size: int
 
 
+class PatientStats(BaseModel):
+    total: int
+    active: int
+    follow_up: int
+    inactive: int
+
+
 class NoteInput(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
     recorded_at: AwareDatetime
@@ -219,6 +226,24 @@ def list_patients(
     ).format(where, order), [*values, page_size, (page - 1) * page_size]).fetchall()
     return {"items": [patient_from(row) for row in rows],
             "total": total["total"], "page": page, "page_size": page_size}
+
+
+@app.get("/patients/stats", response_model=PatientStats)
+def patient_stats(conn: DB):
+    # Declared ahead of /patients/{patient_id}: that route has no int
+    # converter, so it would otherwise greedily match "stats" first.
+    counts = {
+        row["status"]: row["n"]
+        for row in conn.execute(
+            "SELECT status, count(*) AS n FROM patients GROUP BY status"
+        ).fetchall()
+    }
+    return {
+        "total": sum(counts.values()),
+        "active": counts.get("active", 0),
+        "follow_up": counts.get("follow_up", 0),
+        "inactive": counts.get("inactive", 0),
+    }
 
 
 @app.get("/patients/{patient_id}", response_model=Patient)

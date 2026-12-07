@@ -23,6 +23,7 @@ import type {
   Patient,
   PatientData,
   PatientPage,
+  PatientStats,
   Status,
   Summary,
 } from "./api";
@@ -99,10 +100,64 @@ function formatDate(value: string) {
   }).format(new Date(value));
 }
 
+function KpiCard({
+  label,
+  value,
+  total,
+  tone,
+}: {
+  label: string;
+  value: number | undefined;
+  total?: number;
+  tone?: Status;
+}) {
+  const percent =
+    tone && value !== undefined && total
+      ? Math.round((value / total) * 100)
+      : undefined;
+  return (
+    <div className={`kpi-card${tone ? ` ${tone}` : ""}`}>
+      <p className="kpi-value">{value ?? "–"}</p>
+      <p className="kpi-label">{label}</p>
+      {percent !== undefined && (
+        <p className="kpi-percent">{percent}% of total</p>
+      )}
+    </div>
+  );
+}
+
 function Home() {
+  const stats = useQuery({
+    queryKey: ["patients", "stats"],
+    queryFn: ({ signal }) => api<PatientStats>("/patients/stats", { signal }),
+  });
   return (
     <>
       <Heading label="Overview" title="Patient management" />
+      {stats.error && (
+        <ErrorBox error={stats.error} retry={() => void stats.refetch()} />
+      )}
+      <section className="kpis" aria-label="Patient summary metrics">
+        <KpiCard label="Total patients" value={stats.data?.total} />
+        <KpiCard
+          label="Active"
+          value={stats.data?.active}
+          total={stats.data?.total}
+          tone="active"
+        />
+        <KpiCard
+          label="Follow-up"
+          value={stats.data?.follow_up}
+          total={stats.data?.total}
+          tone="follow_up"
+        />
+        <KpiCard
+          label="Inactive"
+          value={stats.data?.inactive}
+          total={stats.data?.total}
+          tone="inactive"
+        />
+      </section>
       <section className="hero">
         <p className="eyebrow">Clinical workspace demo</p>
         <h2>One place to find your patients and review their notes.</h2>

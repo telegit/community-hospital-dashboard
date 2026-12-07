@@ -39,6 +39,12 @@ export type PatientPage = {
   page_size: number;
 };
 export type Note = { id: number; recorded_at: string; content: string };
+export type PatientStats = {
+  total: number;
+  active: number;
+  follow_up: number;
+  inactive: number;
+};
 export type Summary = {
   summary: string;
   note_count: number;

@@ -47,6 +47,11 @@ def test_health_seeds_and_page_order(client):
     assert names == sorted(names)
 
 
+def test_stats_matches_seeded_counts(client):
+    stats = client.get("/patients/stats").json()
+    assert stats == {"total": 20, "active": 10, "follow_up": 5, "inactive": 5}
+
+
 def test_crud_filter_summary_and_note_ownership(client):
     created = client.post("/patients", json=patient(conditions="Asthma"))
     assert created.status_code == 201
