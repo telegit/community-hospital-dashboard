@@ -19,11 +19,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Executive KPI cards (total, active, follow-up, inactive patient counts)
   on the overview page, backed by a new `GET /patients/stats` endpoint
   that aggregates counts in Postgres rather than on the client.
+- All four KPI cards now link to `/patients`, pre-applying that card's
+  status as the list filter (Total links to the unfiltered list). The
+  "Follow-up" card is relabeled "Needs follow-up" to read as an action.
 
 ### Changed
 
 - `api/main.py` updated to satisfy `ruff check .`: sorted imports and
   `datetime.now(timezone.utc)` → `datetime.now(UTC)`. No behavior change.
+- KPI card and status-pill colors reworked for clarity: the Total card is
+  now neutral (not tinted green, so it doesn't read as another status),
+  and the Active color moved to a more muted green (`#EAF4ED`/`#24583D`)
+  applied consistently to both the pill and the KPI card.
 
 ### Fixed
 

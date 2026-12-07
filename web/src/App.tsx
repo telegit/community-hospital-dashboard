@@ -7,6 +7,7 @@ import {
   Outlet,
   Route,
   Routes,
+  useLocation,
   useNavigate,
   useParams,
 } from "react-router-dom";
@@ -105,24 +106,36 @@ function KpiCard({
   value,
   total,
   tone,
+  to,
 }: {
   label: string;
   value: number | undefined;
   total?: number;
   tone?: Status;
+  to?: string;
 }) {
   const percent =
     tone && value !== undefined && total
       ? Math.round((value / total) * 100)
       : undefined;
-  return (
-    <div className={`kpi-card${tone ? ` ${tone}` : ""}`}>
+  const className = `kpi-card${tone ? ` ${tone}` : ""}`;
+  const content = (
+    <>
       <p className="kpi-value">{value ?? "–"}</p>
       <p className="kpi-label">{label}</p>
       {percent !== undefined && (
         <p className="kpi-percent">{percent}% of total</p>
       )}
-    </div>
+    </>
+  );
+  // Links to the patient list pre-filtered by this card's status; see
+  // PatientList's initial filter state below.
+  return to ? (
+    <Link className={className} to={to} state={{ status: tone }}>
+      {content}
+    </Link>
+  ) : (
+    <div className={className}>{content}</div>
   );
 }
 
@@ -138,24 +151,31 @@ function Home() {
         <ErrorBox error={stats.error} retry={() => void stats.refetch()} />
       )}
       <section className="kpis" aria-label="Patient summary metrics">
-        <KpiCard label="Total patients" value={stats.data?.total} />
+        <KpiCard
+          label="Total patients"
+          value={stats.data?.total}
+          to="/patients"
+        />
         <KpiCard
           label="Active"
           value={stats.data?.active}
           total={stats.data?.total}
           tone="active"
+          to="/patients"
         />
         <KpiCard
-          label="Follow-up"
+          label="Needs follow-up"
           value={stats.data?.follow_up}
           total={stats.data?.total}
           tone="follow_up"
+          to="/patients"
         />
         <KpiCard
           label="Inactive"
           value={stats.data?.inactive}
           total={stats.data?.total}
           tone="inactive"
+          to="/patients"
         />
       </section>
       <section className="hero">
@@ -173,11 +193,19 @@ function Home() {
   );
 }
 
+function initialStatusFrom(state: unknown): string {
+  // Set by the "Needs follow-up" KPI card link so arriving from it opens
+  // the list pre-filtered, without making status part of the URL.
+  const value = (state as { status?: unknown } | null)?.status;
+  return typeof value === "string" && value in statuses ? value : "";
+}
+
 function PatientList() {
+  const location = useLocation();
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState({
     q: "",
-    status: "",
+    status: initialStatusFrom(location.state),
     order: "name:asc",
     page: 1,
   });
