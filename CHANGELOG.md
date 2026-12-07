@@ -1,0 +1,47 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+
+- CU Community Hospital logo in the dashboard header, replacing the
+  placeholder mark.
+- `api/scripts/seed_fake_patients.py`, a dev-only script using Faker to
+  insert additional synthetic patients for manual testing.
+
+### Fixed
+
+- Header padding used a viewport-relative value (`5vw`) while the sidebar
+  and content below sit in a `max-width: 1440px` centered container, so
+  the logo and nav never lined up with the page content. The header now
+  matches that container's left edge at every width.
+
+## [2026-12-07]
+
+### Added
+
+- Full Patient Desk application: React/TypeScript frontend (`web/`) and
+  FastAPI + PostgreSQL backend (`api/`), restructured from the earlier
+  starter template. Covers patient CRUD, clinical notes, a generated
+  patient summary, search/filter/sort, pagination, and form validation.
+- `docker-compose.yaml` now runs all three services (`db`, `api`, `web`)
+  with healthchecks.
+- `uv` documented as an alternative to `pip`/`venv` for backend setup.
+
+### Changed
+
+- `README.md` replaced with instructions for the full app (local run,
+  walkthrough, design choices, API reference).
+
+### Fixed
+
+- Host API port mapping in `compose.yaml`/`README.md` inconsistency
+  (`API_PORT` was referenced but not actually wired up).
+
+## [Initial]
+
+- FastAPI + PostgreSQL starter project scaffolding.

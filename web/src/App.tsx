@@ -16,6 +16,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import logo from "./assets/cu-community-hospital-logo.png";
 import { api, ApiError, bloodTypes, statuses } from "./api";
 import type {
   Note,
@@ -34,7 +35,8 @@ function Layout() {
       </a>
       <header className="top">
         <Link to="/" className="brand">
-          <span aria-hidden="true">✚</span> Patient Desk
+          <img className="logo-mark" src={logo} alt="CU Community Hospital" />
+          <small>Patient Desk</small>
         </Link>
         <nav aria-label="Quick navigation">
           <NavLink to="/patients">Patient directory</NavLink>

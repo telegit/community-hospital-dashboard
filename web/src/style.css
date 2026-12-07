@@ -56,20 +56,29 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 2rem;
-  padding: 1rem 5vw;
+  padding: 1rem max(1rem, calc((100vw - 1440px) / 2 + 1rem));
   background: #fff;
   border-bottom: 1px solid var(--line);
 }
 .brand {
-  font-size: 1.18rem;
-  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
   text-decoration: none;
   color: #142a2c;
   white-space: nowrap;
 }
-.brand span {
-  color: var(--accent);
-  margin-right: 0.25rem;
+.logo-mark {
+  height: 46px;
+  width: auto;
+  flex-shrink: 0;
+}
+.brand small {
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--muted);
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--line);
 }
 .top nav a {
   font-size: 0.92rem;
