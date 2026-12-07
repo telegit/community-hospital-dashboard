@@ -2,3 +2,4 @@
 Faker==40.69.0
 httpx==0.28.1
 pytest==8.3.5
+ruff==0.17.6

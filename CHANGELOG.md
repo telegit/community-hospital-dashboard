@@ -12,6 +12,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   placeholder mark.
 - `api/scripts/seed_fake_patients.py`, a dev-only script using Faker to
   insert additional synthetic patients for manual testing.
+- `ruff` added to `api/requirements-dev.txt` for backend linting
+  (`ruff check .`), matching the project's usual Python tooling.
+- README note on running backend tests when `db` isn't published to the
+  host (the default in `compose.yaml`).
+
+### Changed
+
+- `api/main.py` updated to satisfy `ruff check .`: sorted imports and
+  `datetime.now(timezone.utc)` → `datetime.now(UTC)`. No behavior change.
 
 ### Fixed
 

@@ -2,17 +2,25 @@
 import logging
 import os
 from contextlib import asynccontextmanager
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Annotated, Literal
 
 import psycopg
-from fastapi import Depends, FastAPI, HTTPException, Path as PathParam, Query, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi import Path as PathParam
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from psycopg import sql
 from psycopg.rows import dict_row
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints, field_validator
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+)
 
 LOG = logging.getLogger(__name__)
 Status = Literal["active", "inactive", "follow_up"]
@@ -46,7 +54,7 @@ class PatientInput(BaseModel):
     @field_validator("dob", "last_visit")
     @classmethod
     def no_future_dates(cls, value: date | None) -> date | None:
-        if value and value > datetime.now(timezone.utc).date():
+        if value and value > datetime.now(UTC).date():
             raise ValueError("Date cannot be in the future")
         return value
 
@@ -131,7 +139,7 @@ def initialize(conn):
         if i < 4:
             conn.execute(
                 "INSERT INTO notes (patient_id, recorded_at, content) VALUES (%s, %s, %s)",
-                (row["id"], datetime(2025, 6, 12, 14, tzinfo=timezone.utc),
+                (row["id"], datetime(2025, 6, 12, 14, tzinfo=UTC),
                  "Reviewed the visit history and recorded the patient's questions for follow-up."),
             )
 
@@ -161,7 +169,7 @@ async def database_error(_request: Request, exc: psycopg.Error):
 
 
 def patient_from(row):
-    today = datetime.now(timezone.utc).date()
+    today = datetime.now(UTC).date()
     dob = row["dob"]
     age = today.year - dob.year - ((today.month, today.day) < (dob.month, dob.day))
     return {**row, "age": age}
@@ -297,7 +305,7 @@ def get_summary(patient_id: PositiveId, conn: DB):
     )
     excerpts = []
     for note in reversed(notes):
-        day = note["recorded_at"].astimezone(timezone.utc).date().isoformat()
+        day = note["recorded_at"].astimezone(UTC).date().isoformat()
         content = " ".join(note["content"].split())
         excerpt = content if len(content) <= 240 else content[:239].rstrip() + "…"
         excerpts.append(f'On {day} the note recorded: “{excerpt}”')

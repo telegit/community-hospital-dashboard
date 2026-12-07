@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Insert additional synthetic patients for manual testing/demo purposes.
 
 Not used by the app itself. Run against a running `db` service, e.g.:
