@@ -19,8 +19,10 @@ docker compose up --build
 The database volume persists after `docker compose down`. To deliberately
 delete the local database, use `docker compose down -v`. Changing
 `POSTGRES_USER`, `POSTGRES_PASSWORD`, or `POSTGRES_DB` in `.env` does not
-reinitialize an existing volume. If either host port is in use, change
-`API_PORT` or `POSTGRES_PORT` in `.env` before starting.
+reinitialize an existing volume. The API is published on a fixed host port
+(8000). If that port is in use, free it or change the mapping in
+`compose.yaml`. If the Postgres host port is in use, change `POSTGRES_PORT`
+in `.env` before starting.
 
 ## Develop with uv, run only Postgres in Docker
 
