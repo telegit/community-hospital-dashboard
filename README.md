@@ -45,3 +45,14 @@ Stretch work: server-side sorting/filtering and PostgreSQL-backed API integratio
 Frontend: in `web/`, run `npm ci && npm run lint && npm run build`. Use `npm run dev` with the API listening on port 8000 for Vite hot reload; Vite proxies the API for local development and Nginx does the same in Compose.
 
 Backend: in `api/`, create and activate a Python 3.12 virtual environment and install `pip install -r requirements-dev.txt` (or, with [uv](https://docs.astral.sh/uv/) installed, `uv venv && uv pip install -r requirements-dev.txt`). Set `TEST_DATABASE_URL` to a **disposable PostgreSQL database** with permission to create a schema, then run `python -m pytest -q`. The suite creates an isolated schema, seeds it through the app lifespan, and removes it after the tests.
+
+`compose.yaml` does not publish the `db` service to the host, so if you'd rather not stand up a separate Postgres, run the suite inside the Compose network instead (with the stack already up):
+
+```sh
+docker compose run --rm --user root -v "$(pwd)/api:/app" api sh -c \
+  "pip install --no-cache-dir --quiet -r requirements-dev.txt && \
+   TEST_DATABASE_URL=postgresql://\${POSTGRES_USER:-patient_desk}:\${POSTGRES_PASSWORD:-local_demo_only}@db:5432/\${POSTGRES_DB:-patient_desk} \
+   python -m pytest -q"
+```
+
+This mounts `api/` into a throwaway container (the built image only contains `main.py` and `schema.sql`, not `tests/` or dev dependencies) and runs against the live `db`; the isolated-schema setup means it's safe to run alongside your seeded demo data.
