@@ -4,7 +4,7 @@ A local patient-management dashboard built with React/TypeScript, FastAPI, and P
 
 ## Run locally
 
-Requires Docker with the Compose plugin. In this directory:
+Requires Docker with the Compose plugin (https://docs.docker.com/compose/install/). From the project root directory:
 
 ```sh
 docker compose up --build
@@ -14,7 +14,18 @@ docker compose up --build
 - API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
 - Liveness: [http://localhost:8000/health](http://localhost:8000/health)
 
-The default configuration works without a `.env` file. Copy `.env.example` to `.env` to change the host ports or local database settings. The app and API bind to loopback on the host. Postgres is reachable only on the Compose network. The API creates the schema and loads 20 fictional patient records on first start; it does not reinsert demo records on restart. To stop, run `docker compose down`. To **permanently delete the demo database** and reseed on the next startup, use `docker compose down -v`.
+- The default configuration works without a `.env` file. Copy `.env.example` to `.env` to change the host ports or local database settings.
+
+- The app and API bind to loopback on the host. Postgres is reachable only on the Compose network. The API creates the schema and loads 20 fictional patient records on first start; it does not reinsert demo records on restart.
+
+- Stopping Container
+```sh
+# To stop, run
+docker compose down
+
+# To **permanently delete the demo database** and reseed on the next startup
+docker compose down -v
+```
 
 ## Five-minute walkthrough
 
