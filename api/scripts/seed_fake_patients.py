@@ -2,7 +2,7 @@
 
 Not used by the app itself. Run against a running `db` service, e.g.:
 
-    docker compose run --rm -v "$(pwd)/api/scripts:/app/scripts:ro" api \\
+    docker compose run --rm --user root -v "$(pwd)/api/scripts:/app/scripts:ro" api \\
         sh -c "pip install --quiet Faker && python scripts/seed_fake_patients.py"
 
 Set SEED_COUNT to change how many patients are inserted (default 25).

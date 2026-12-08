@@ -68,3 +68,16 @@ docker compose run --rm --user root -v "$(pwd)/api:/app" api sh -c \
 ```
 
 This mounts `api/` into a throwaway container (the built image only contains `main.py` and `schema.sql`, not `tests/` or dev dependencies) and runs against the live `db`; the isolated-schema setup means it's safe to run alongside your seeded demo data.
+
+## Tools
+
+- `api/scripts/seed_fake_patients.py` adds extra synthetic patients for manual testing/demo purposes, on top of the 20 loaded on first start. Not used by the app or test suite. With the stack already up:
+
+```sh
+docker compose run --rm --user root -v "$(pwd)/api/scripts:/app/scripts:ro" api \
+    sh -c "pip install --quiet Faker && python scripts/seed_fake_patients.py"
+```
+
+  (the `api` image runs as an unprivileged, homeless user, so `--user root` is needed for `pip install` to have somewhere to write)
+
+  Set `SEED_COUNT` to change how many patients are inserted (default 25), e.g. `docker compose run --rm -e SEED_COUNT=100 ...`.
